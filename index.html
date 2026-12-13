@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
     <title>Lubricentro MDB - Historial Digital</title>
     <!-- 📦 Librerías esenciales (PapaParse + Iconos FontAwesome) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -665,7 +666,7 @@
     <!-- Encabezado Estilo Fibra de Carbono MDB -->
     <div class="hero-header">
         <div class="logo-container">
-            <img src="logo.png" alt="Lubricentro MDB" onerror="this.style.display='none'">
+            <img id="logoImg" src="logo.png" alt="Lubricentro MDB">
         </div>
         <h2>Lubricentro MDB</h2>
         <div class="subtitle"><i class="fa-solid fa-screwdriver-wrench"></i> Historial Digital</div>
@@ -806,7 +807,7 @@
     const URL_PLANILLA = "https://docs.google.com/spreadsheets/d/1tmbluBoICGlFbr1OrF4QddSRYCgmy5_4huMZdd06LPY/export?format=csv";
     const TELEFONO_WHATSAPP = "543466402868";
 
-    // 📊 CSV local de productos dentro de C:\Users\lauta\OneDrive\Desktop\Apps Creadas\MDB-WEB\productos.csv
+    // 📊 CSV local de productos dentro del repositorio / carpeta MDB-WEB
     const URL_PRODUCTOS_CSV = "./productos.csv";
 
     // Respaldo en caso de que no se pueda cargar productos.csv
@@ -839,6 +840,13 @@
     let categoriaSeleccionada = "Todos";
     let textoFiltroProducto = "";
     let catalogoYaConsultado = false;
+
+    const logoImgEl = document.getElementById("logoImg");
+    if (logoImgEl) {
+        logoImgEl.addEventListener("error", function() {
+            this.style.display = "none";
+        });
+    }
 
     // Buscar al presionar Enter en el campo de patente
     document.getElementById("patente").addEventListener("keydown", function(e) {
@@ -958,7 +966,7 @@
             productosCargados = CATALOGO_RESPALDO.slice();
             categoriaSeleccionada = "Todos";
             catalogoYaConsultado = true;
-            aviso.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color: #fbbf24;"></i> No se pudo leer productos.csv (si abriste el archivo directo sin servidor web, usá Live Server o subilo al hosting).';
+            aviso.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color: #fbbf24;"></i> No se pudo leer productos.csv; se muestra el catálogo de respaldo.';
             renderizarFiltrosCategoria();
             renderizarProductos();
         } finally {
@@ -977,7 +985,23 @@
 
         contenedor.innerHTML = categorias.map(cat => {
             const activa = cat === categoriaSeleccionada ? "activo" : "";
-            return `<button type="button" class="filtro-chip ${activa}" onclick="seleccionarCategoria('${escaparHTML(cat)}')">${escaparHTML(cat)}</button>`; }).join(""); }  function seleccionarCategoria(categoria) { categoriaSeleccionada = categoria; renderizarFiltrosCategoria(); renderizarProductos(); }  function renderizarProductos() { const grid = document.getElementById("gridProductos"); const filtrados = productosCargados.filter(p => { const coincideCat = categoriaSeleccionada === "Todos" \vert{}\vert{} p.categoria === categoriaSeleccionada; if (!coincideCat) return false; if (!textoFiltroProducto) return true; const hay = normalizarClave(`${p.nombre} ${p.categoria}${p.descripcion}`);
+            return `<button type="button" class="filtro-chip ${activa}" onclick="seleccionarCategoria('${escaparHTML(cat)}')">${escaparHTML(cat)}</button>`;
+        }).join("");
+    }
+
+    function seleccionarCategoria(categoria) {
+        categoriaSeleccionada = categoria;
+        renderizarFiltrosCategoria();
+        renderizarProductos();
+    }
+
+    function renderizarProductos() {
+        const grid = document.getElementById("gridProductos");
+        const filtrados = productosCargados.filter(p => {
+            const coincideCat = categoriaSeleccionada === "Todos" || p.categoria === categoriaSeleccionada;
+            if (!coincideCat) return false;
+            if (!textoFiltroProducto) return true;
+            const hay = normalizarClave(`${p.nombre} ${p.categoria} ${p.descripcion}`);
             return hay.includes(textoFiltroProducto);
         });
 
@@ -995,7 +1019,7 @@
             const imgSrc = escaparHTML(prod.imagen || "");
 
             const bloqueImagen = imgSrc
-                ? `<img src="${imgSrc}" alt="${nombreSeguro}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'producto-sin-foto\\'><i class=\\'fa-solid fa-image fa-lg\\'></i><span>Foto no disponible</span></div>'">`
+                ? `<img src="${imgSrc}" alt="${nombreSeguro}" loading="lazy" class="prod-img-item">`
                 : `<div class="producto-sin-foto"><i class="fa-solid fa-image fa-lg"></i><span>Foto no disponible</span></div>`;
 
             return `
@@ -1005,7 +1029,8 @@
                     </div>
                     <div class="producto-body">
                         <div class="producto-meta">
-                            <span class="producto-categoria">${catSegura}</span>${precioSeguro}
+                            <span class="producto-categoria">${catSegura}</span>
+                            ${precioSeguro}
                         </div>
                         <h4 class="producto-titulo">${nombreSeguro}</h4>
                         <p class="producto-desc">${descSegura}</p>
@@ -1016,6 +1041,15 @@
                 </article>
             `;
         }).join("");
+
+        grid.querySelectorAll("img.prod-img-item").forEach(img => {
+            img.addEventListener("error", function() {
+                const wrap = this.parentElement;
+                if (wrap) {
+                    wrap.innerHTML = '<div class="producto-sin-foto"><i class="fa-solid fa-image fa-lg"></i><span>Foto no disponible</span></div>';
+                }
+            });
+        });
     }
 
     function consultarProductoPorIndice(indice) {
@@ -1023,7 +1057,7 @@
         if (!prod) return;
         const detallePrecio = prod.precio ? ` (${prod.precio})` : "";
         const texto = encodeURIComponent(`Hola Lubricentro MDB, quería consultar disponibilidad y precio por: ${prod.nombre}${detallePrecio}.`);
-        window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${texto}`, '_blank');
+        window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${texto}`, "_blank");
     }
 
     // 📱 LÓGICA DE LA VENTANA DE WHATSAPP
@@ -1062,7 +1096,7 @@
 
     function enviarConsultaGeneral() {
         const texto = encodeURIComponent("Hola Lubricentro MDB, quería hacer una consulta general.");
-        window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${texto}`, '_blank');
+        window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${texto}`, "_blank");
         toggleWspModal();
     }
 
@@ -1078,7 +1112,39 @@
             return;
         }
 
-        const mensajeOriginal = `Hola Lubricentro MDB, quiero pedir un turno para un service.\n\n📋 *Datos de mi vehículo:*\n• *Marca:* ${marca}\n• *Modelo:*${modelo}\n• *Año:* ${anio}\n• *Motor:*${motor}\n• *Combustible:* ${combustible}`; const textoEncriptado = encodeURIComponent(mensajeOriginal);  window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${textoEncriptado}`, '_blank'); limpiarFormularioTurno(); toggleWspModal(); }  // 🔎 LÓGICA DEL BUSCADOR DE PATENTES async function buscarPatente() { const patenteBuscada = document.getElementById("patente").value.replace(/\s+/g, '').toUpperCase(); const divStatus = document.getElementById("status"); const divResultados = document.getElementById("resultados"); const btnBuscar = document.getElementById("btnBuscar");  divStatus.className = "resultado-status"; divStatus.innerHTML = ""; divResultados.innerHTML = ""; ultimoVehiculoEncontrado = "";  if (!patenteBuscada) { divStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Por favor, ingresá una patente.'; divStatus.classList.add("status-error"); return; }  btnBuscar.disabled = true; divStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Buscando historial...'; divStatus.classList.add("status-info");  try { const sep = URL_PLANILLA.includes("?") ? "&" : "?"; const urlSinCache = `${URL_PLANILLA}${sep}_t=${Date.now()}`;
+        const mensajeOriginal = `Hola Lubricentro MDB, quiero pedir un turno para un service.\n\n📋 *Datos de mi vehículo:*\n• *Marca:* ${marca}\n• *Modelo:* ${modelo}\n• *Año:* ${anio}\n• *Motor:* ${motor}\n• *Combustible:* ${combustible}`;
+        const textoEncriptado = encodeURIComponent(mensajeOriginal);
+
+        window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${textoEncriptado}`, "_blank");
+        limpiarFormularioTurno();
+        toggleWspModal();
+    }
+
+    // 🔎 LÓGICA DEL BUSCADOR DE PATENTES
+    async function buscarPatente() {
+        const patenteBuscada = document.getElementById("patente").value.replace(/\s+/g, "").toUpperCase();
+        const divStatus = document.getElementById("status");
+        const divResultados = document.getElementById("resultados");
+        const btnBuscar = document.getElementById("btnBuscar");
+
+        divStatus.className = "resultado-status";
+        divStatus.innerHTML = "";
+        divResultados.innerHTML = "";
+        ultimoVehiculoEncontrado = "";
+
+        if (!patenteBuscada) {
+            divStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Por favor, ingresá una patente.';
+            divStatus.classList.add("status-error");
+            return;
+        }
+
+        btnBuscar.disabled = true;
+        divStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Buscando historial...';
+        divStatus.classList.add("status-info");
+
+        try {
+            const sep = URL_PLANILLA.includes("?") ? "&" : "?";
+            const urlSinCache = `${URL_PLANILLA}${sep}_t=${Date.now()}`;
             const response = await fetch(urlSinCache, { cache: "no-store" });
             if (!response.ok) {
                 throw new Error("Respuesta de red no válida");
@@ -1100,7 +1166,7 @@
                 return;
             }
 
-            const nombreColumnaPatente = Object.keys(datos[0]).find(key => normalizarClave(key) === 'patente');
+            const nombreColumnaPatente = Object.keys(datos[0]).find(key => normalizarClave(key) === "patente");
 
             if (!nombreColumnaPatente) {
                 divStatus.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> No se encontró la columna "Patente" en la planilla.';
@@ -1109,7 +1175,7 @@
             }
 
             const historial = datos.filter(fila => {
-                const patenteFila = String(fila[nombreColumnaPatente] || '').replace(/\s+/g, '').toUpperCase();
+                const patenteFila = String(fila[nombreColumnaPatente] || "").replace(/\s+/g, "").toUpperCase();
                 return patenteFila === patenteBuscada;
             });
 
@@ -1121,13 +1187,13 @@
                 divStatus.classList.add("status-success");
 
                 historial.forEach((fila, index) => {
-                    const fechaRaw = obtenerCampoFlexible(fila, ['fecha', 'fecha del servicio'], 'No especificado');
-                    const vehiculoRaw = obtenerCampoFlexible(fila, ['vehiculo', 'vehículo', 'auto'], 'No especificado');
-                    const kmRaw = obtenerCampoFlexible(fila, ['km_actual', 'kilometraje', 'km'], 'No especificado');
-                    const aceiteRaw = obtenerCampoFlexible(fila, ['aceite_colocado', 'aceite'], 'No especificado');
-                    const filtrosRaw = obtenerCampoFlexible(fila, ['filtros_cambiados', 'filtros'], 'No especificado');
-                    const otrosServiciosRaw = obtenerCampoFlexible(fila, ['otros servicios realizados', 'otros servicios', 'otros'], 'Sin novedades adicionales');
-                    const notasRaw = obtenerCampoFlexible(fila, ['notas_proximo_service', 'proximo service', 'notas'], 'Sin observaciones');
+                    const fechaRaw = obtenerCampoFlexible(fila, ["fecha", "fecha del servicio"], "No especificado");
+                    const vehiculoRaw = obtenerCampoFlexible(fila, ["vehiculo", "vehículo", "auto"], "No especificado");
+                    const kmRaw = obtenerCampoFlexible(fila, ["km_actual", "kilometraje", "km"], "No especificado");
+                    const aceiteRaw = obtenerCampoFlexible(fila, ["aceite_colocado", "aceite"], "No especificado");
+                    const filtrosRaw = obtenerCampoFlexible(fila, ["filtros_cambiados", "filtros"], "No especificado");
+                    const otrosServiciosRaw = obtenerCampoFlexible(fila, ["otros servicios realizados", "otros servicios", "otros"], "Sin novedades adicionales");
+                    const notasRaw = obtenerCampoFlexible(fila, ["notas_proximo_service", "proximo service", "notas"], "Sin observaciones");
 
                     if (index === 0 && vehiculoRaw !== "No especificado") {
                         ultimoVehiculoEncontrado = vehiculoRaw;
