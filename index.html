@@ -18,10 +18,8 @@
             --oro-gota: #f59e0b;
             --oro-claro: #fbbf24;
             --rojo-mdb: #dc2626;
-            --rojo-oscuro: #991b1b;
             --fondo-panel: #0b1120;
             --gris-tarjeta: #111827;
-            --gris-elevado: #1e293b;
             --gris-borde: #263349;
             --acero-borde: #475569;
             --texto-claro: #f8fafc;
@@ -36,7 +34,7 @@
             font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: #090d16;
             background-image:
-                radial-gradient(circle at top center, rgba(29, 78, 216, 0.16), transparent 55%),
+                radial-gradient(circle at top center, rgba(29, 78, 216, 0.18), transparent 55%),
                 linear-gradient(45deg, #0d121d 25%, transparent 25%, transparent 75%, #0d121d 75%, #0d121d),
                 linear-gradient(45deg, #0d121d 25%, transparent 25%, transparent 75%, #0d121d 75%, #0d121d);
             background-size: 100% 100%, 12px 12px, 12px 12px;
@@ -50,7 +48,7 @@
 
         .wrapper {
             width: 100%;
-            max-width: 520px;
+            max-width: 540px;
             min-height: 100vh;
             background: rgba(11, 17, 32, 0.96);
             backdrop-filter: blur(12px);
@@ -61,13 +59,23 @@
             border-right: 1px solid rgba(71, 85, 105, 0.35);
         }
 
+        @media (min-width: 960px) {
+            .wrapper {
+                max-width: 920px;
+                margin: 18px 0;
+                min-height: calc(100vh - 36px);
+                border-radius: 20px;
+                border: 1px solid rgba(71, 85, 105, 0.35);
+            }
+        }
+
         /* ENCABEZADO */
         .hero-header {
-            background: linear-gradient(180deg, rgba(23, 37, 84, 0.65) 0%, rgba(11, 17, 32, 0.2) 100%);
-            padding: 28px 20px 20px 20px;
+            background: linear-gradient(180deg, rgba(23, 37, 84, 0.72) 0%, rgba(11, 17, 32, 0.2) 100%);
+            padding: 26px 20px 20px 20px;
             text-align: center;
             border-bottom: 2px solid var(--azul-brillante);
-            box-shadow: 0 6px 24px rgba(29, 78, 216, 0.2);
+            box-shadow: 0 6px 24px rgba(29, 78, 216, 0.22);
         }
 
         .logo-container {
@@ -106,23 +114,43 @@
 
         .hero-header .subtitle {
             color: var(--oro-claro);
-            font-size: 0.82rem;
-            margin-top: 6px;
+            font-size: 0.78rem;
+            margin-top: 8px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.1px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.28);
+            background: rgba(245, 158, 11, 0.11);
+            border: 1px solid rgba(245, 158, 11, 0.3);
             padding: 5px 12px;
             border-radius: 999px;
         }
 
+        .info-strip {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        .info-pill {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--gris-borde);
+            padding: 5px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         /* CUERPO PRINCIPAL */
         .content-body {
-            padding: 22px 20px 32px 20px;
+            padding: 20px 18px 34px 18px;
             flex-grow: 1;
         }
 
@@ -141,7 +169,7 @@
         .search-box label {
             font-weight: 700;
             color: var(--texto-claro);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -151,7 +179,14 @@
             position: relative;
         }
 
-        .input-container i {
+        .input-container i.fa-magnifying-glass,
+        .input-container i.fa-car,
+        .input-container i.fa-filter,
+        .input-container i.fa-copyright,
+        .input-container i.fa-car-side,
+        .input-container i.fa-calendar,
+        .input-container i.fa-gauge,
+        .input-container i.fa-gas-pump {
             position: absolute;
             left: 14px;
             top: 50%;
@@ -160,12 +195,34 @@
             pointer-events: none;
         }
 
+        .btn-limpiar-input {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(148, 163, 184, 0.14);
+            border: none;
+            color: var(--texto-mutado);
+            width: 26px;
+            height: 26px;
+            padding: 0;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            box-shadow: none;
+        }
+
+        .btn-limpiar-input:hover:not(:disabled) {
+            background: rgba(248, 250, 252, 0.22);
+            color: white;
+            transform: translateY(-50%);
+        }
+
         input[type="text"], input[type="number"], input[type="search"], select {
             width: 100%;
-            padding: 14px 14px 14px 42px;
+            padding: 14px 40px 14px 42px;
             border: 1.5px solid var(--gris-borde);
             border-radius: 12px;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 700;
             font-family: inherit;
             background-color: #080d18;
@@ -179,8 +236,8 @@
         }
 
         input[type="search"]#filtroProductoTexto {
-            padding: 11px 14px 11px 38px;
-            font-size: 0.92rem;
+            padding: 11px 38px 11px 38px;
+            font-size: 0.9rem;
             font-weight: 600;
             border-radius: 11px;
         }
@@ -197,7 +254,7 @@
             border: 1px solid rgba(147, 197, 253, 0.3);
             padding: 14px 16px;
             border-radius: 12px;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-weight: 700;
             font-family: inherit;
             text-transform: uppercase;
@@ -222,7 +279,6 @@
             transform: none;
         }
 
-        /* BOTÓN SECUNDARIO DE PRODUCTOS (ACENTO ÁMBAR / ORO MDB) */
         .btn-productos {
             background: linear-gradient(135deg, #1e293b, #0f172a);
             border: 1.5px solid var(--oro-gota);
@@ -230,12 +286,7 @@
             box-shadow: 0 4px 14px rgba(245, 158, 11, 0.16);
         }
 
-        .btn-productos:hover:not(:disabled) {
-            background: linear-gradient(135deg, #b45309, var(--oro-gota));
-            color: #090d16;
-            border-color: var(--oro-claro);
-        }
-
+        .btn-productos:hover:not(:disabled),
         .btn-productos.activo {
             background: linear-gradient(135deg, #d97706, var(--oro-gota));
             color: #090d16;
@@ -247,7 +298,7 @@
             display: none;
             margin-top: 8px;
             margin-bottom: 24px;
-            background: rgba(17, 24, 39, 0.85);
+            background: rgba(17, 24, 39, 0.9);
             border: 1px solid var(--gris-borde);
             border-radius: 16px;
             padding: 16px;
@@ -264,7 +315,7 @@
 
         .catalogo-header h3 {
             margin: 0;
-            font-size: 1.08rem;
+            font-size: 1.06rem;
             font-weight: 800;
             color: white;
             display: flex;
@@ -311,18 +362,30 @@
 
         .filtros-categoria {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
             gap: 7px;
-            margin-bottom: 16px;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 720px) {
+            .filtros-categoria {
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
         }
 
         .filtro-chip {
+            flex: 0 0 auto;
             background: #080d18;
             border: 1px solid var(--gris-borde);
             color: var(--texto-mutado);
             padding: 6px 12px;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             text-transform: none;
             letter-spacing: 0;
@@ -345,13 +408,14 @@
 
         .grid-productos {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
 
-        @media (min-width: 440px) {
+        @media (min-width: 720px) {
             .grid-productos {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
             }
         }
 
@@ -367,13 +431,13 @@
         }
 
         .producto-card:hover {
-            border-color: rgba(59, 130, 246, 0.6);
+            border-color: rgba(59, 130, 246, 0.65);
             transform: translateY(-2px);
         }
 
         .producto-img-wrap {
             width: 100%;
-            height: 150px;
+            height: 145px;
             background: #060911;
             display: flex;
             align-items: center;
@@ -382,6 +446,7 @@
             position: relative;
             border-bottom: 1px solid var(--gris-borde);
             padding: 10px;
+            cursor: pointer;
         }
 
         .producto-img-wrap img {
@@ -395,7 +460,7 @@
 
         .producto-sin-foto {
             color: var(--texto-mutado);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -419,7 +484,7 @@
         }
 
         .producto-categoria {
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -438,32 +503,91 @@
 
         .producto-titulo {
             margin: 2px 0 0 0;
-            font-size: 0.94rem;
+            font-size: 0.9rem;
             font-weight: 700;
             color: white;
             line-height: 1.25;
+            cursor: pointer;
         }
 
         .producto-desc {
             margin: 0;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--texto-mutado);
-            line-height: 1.38;
+            line-height: 1.35;
             flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .btn-consultar-prod {
             margin-top: 8px;
             padding: 9px 10px;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             border-radius: 10px;
             background: linear-gradient(135deg, #15803d, #16a34a);
             border: 1px solid rgba(74, 222, 128, 0.25);
             box-shadow: none;
         }
 
-        .btn-consultar-prod:hover:not(:disabled) {
-            filter: brightness(1.08);
+        /* MODAL DETALLE PRODUCTO */
+        .detalle-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 120;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .detalle-modal-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--gris-tarjeta);
+            border: 1.5px solid var(--acero-borde);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
+            position: relative;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .detalle-img-box {
+            width: 100%;
+            height: 190px;
+            background: #060911;
+            border: 1px solid var(--gris-borde);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .detalle-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .btn-cerrar-detalle {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border-radius: 999px;
+            background: #080d18;
+            border: 1px solid var(--gris-borde);
+            color: var(--texto-mutado);
+            box-shadow: none;
         }
 
         /* ESTADO DE RESULTADOS */
@@ -567,11 +691,12 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 12px;
+            flex-wrap: wrap;
         }
 
         .mapa-contenedor h4 {
             margin: 0;
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             font-weight: 700;
             color: white;
             display: flex;
@@ -589,14 +714,9 @@
             gap: 5px;
         }
 
-        .mapa-link:hover {
-            color: white;
-            text-decoration: underline;
-        }
-
         .mapa-responsive {
             overflow: hidden;
-            padding-bottom: 56.25%;
+            padding-bottom: 52%;
             position: relative;
             height: 0;
             border-radius: 12px;
@@ -610,6 +730,16 @@
             width: 100%;
             position: absolute;
             border: 0;
+        }
+
+        .site-footer {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--gris-borde);
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--texto-mutado);
+            line-height: 1.5;
         }
 
         /* BOTÓN FLOTANTE DE WHATSAPP */
@@ -634,12 +764,6 @@
             animation: pulse-green 2s infinite;
         }
 
-        .btn-whatsapp:hover {
-            background-color: #20ba5a;
-            transform: scale(1.08);
-        }
-
-        /* VENTANA EMERGENTE WHATSAPP */
         .wsp-modal {
             position: fixed;
             bottom: 88px;
@@ -673,7 +797,6 @@
             cursor: pointer;
             color: var(--texto-mutado);
         }
-        .wsp-modal-header i:hover { color: white; }
 
         .wsp-modal-body {
             padding: 15px;
@@ -700,11 +823,6 @@
             gap: 10px;
             font-size: 0.9rem;
             box-shadow: none;
-        }
-        .wsp-opcion-btn:hover {
-            background: var(--azul-oscuro);
-            border-color: var(--azul-brillante);
-            transform: none;
         }
 
         .wsp-form-group {
@@ -748,7 +866,11 @@
             <img id="logoImg" src="logo.png" alt="Lubricentro MDB">
         </div>
         <h2>Lubricentro MDB</h2>
-        <div class="subtitle"><i class="fa-solid fa-screwdriver-wrench"></i> Historial Digital &amp; Catálogo</div>
+        <div class="subtitle"><i class="fa-solid fa-screwdriver-wrench"></i> Historial Digital &amp; Catálogo Automotor</div>
+        <div class="info-strip">
+            <span class="info-pill"><i class="fa-solid fa-location-dot" style="color: var(--rojo-mdb);"></i> 9 de Julio 297, Barrancas</span>
+            <span class="info-pill"><i class="fa-solid fa-clock" style="color: var(--oro-claro);"></i> Lun–Vie 8–12:30 y 15:30–20 · Sáb 8–12 y 15:30–19</span>
+        </div>
     </div>
 
     <div class="content-body">
@@ -757,6 +879,9 @@
             <div class="input-container">
                 <i class="fa-solid fa-car"></i>
                 <input type="text" id="patente" placeholder="Ej: AA123BB o MNO456" autocomplete="off">
+                <button type="button" class="btn-limpiar-input" onclick="limpiarPatente()" title="Limpiar patente" aria-label="Limpiar patente">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
             <button id="btnBuscar" onclick="buscarPatente()"><i class="fa-solid fa-car-side"></i> Buscar Historial</button>
             <button id="btnToggleProductos" class="btn-productos" onclick="toggleProductos()">
@@ -780,7 +905,10 @@
             <div class="catalogo-buscador-wrap">
                 <div class="input-container">
                     <i class="fa-solid fa-filter"></i>
-                    <input type="search" id="filtroProductoTexto" placeholder="Filtrar por nombre, marca o detalle..." oninput="actualizarFiltroTexto(this.value)" autocomplete="off">
+                    <input type="search" id="filtroProductoTexto" placeholder="Filtrar por nombre, marca, viscosidad o detalle..." oninput="actualizarFiltroTexto(this.value)" autocomplete="off">
+                    <button type="button" class="btn-limpiar-input" onclick="limpiarFiltroTexto()" title="Limpiar filtro" aria-label="Limpiar filtro">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
                 </div>
             </div>
             <div id="filtrosCategoria" class="filtros-categoria"></div>
@@ -800,7 +928,19 @@
             <div class="mapa-responsive">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3375.005916500331!2d-60.98055662545423!3d-32.231007173896565!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b5e70d280c249d%3A0x65cb975dfdd05521!2s9%20de%20Julio%20297%2C%20S2246%20Barrancas%2C%20Santa%20Fe!5e0!3m2!1ses-419!2sar!4v1783596911524!5m2!1ses-419!2sar" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
+            <footer class="site-footer">
+                <strong>Lubricentro MDB</strong> · Barrancas, Santa Fe · WhatsApp: +54 3466 402868
+            </footer>
         </div>
+    </div>
+</div>
+
+<div id="productoModal" class="detalle-modal-backdrop" onclick="cerrarDetalleProducto(event)">
+    <div class="detalle-modal-card" onclick="event.stopPropagation()">
+        <button type="button" class="btn-cerrar-detalle" onclick="cerrarDetalleProducto()" aria-label="Cerrar detalle">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="productoModalBody"></div>
     </div>
 </div>
 
@@ -1055,7 +1195,10 @@
 
         contenedor.innerHTML = categorias.map(cat => {
             const activa = cat === categoriaSeleccionada ? "activo" : "";
-            return `<button type="button" class="filtro-chip ${activa}" onclick="seleccionarCategoria('${escaparHTML(cat)}')">${escaparHTML(cat)}</button>`;
+            const totalCat = cat === "Todos"
+                ? productosCargados.length
+                : productosCargados.filter(p => p.categoria === cat).length;
+            return `<button type="button" class="filtro-chip ${activa}" onclick="seleccionarCategoria('${escaparHTML(cat)}')">${escaparHTML(cat)} (${totalCat})</button>`;
         }).join("");
     }
 
@@ -1094,7 +1237,7 @@
 
             return `
                 <article class="producto-card">
-                    <div class="producto-img-wrap">
+                    <div class="producto-img-wrap" onclick="abrirDetalleProducto(${indiceReal})" title="Ver detalle">
                         ${bloqueImagen}
                     </div>
                     <div class="producto-body">
@@ -1102,10 +1245,10 @@
                             <span class="producto-categoria">${catSegura}</span>
                             ${precioSeguro}
                         </div>
-                        <h4 class="producto-titulo">${nombreSeguro}</h4>
+                        <h4 class="producto-titulo" onclick="abrirDetalleProducto(${indiceReal})">${nombreSeguro}</h4>
                         <p class="producto-desc">${descSegura}</p>
                         <button type="button" class="btn-consultar-prod" onclick="consultarProductoPorIndice(${indiceReal})">
-                            <i class="fa-brands fa-whatsapp"></i> Consultar por este producto
+                            <i class="fa-brands fa-whatsapp"></i> Consultar Stock
                         </button>
                     </div>
                 </article>
@@ -1316,6 +1459,59 @@
             btnBuscar.disabled = false;
         }
     }
+
+    function limpiarPatente() {
+        const inp = document.getElementById("patente");
+        if (inp) {
+            inp.value = "";
+            inp.focus();
+        }
+    }
+
+    function limpiarFiltroTexto() {
+        const inp = document.getElementById("filtroProductoTexto");
+        if (inp) {
+            inp.value = "";
+            actualizarFiltroTexto("");
+            inp.focus();
+        }
+    }
+
+    function abrirDetalleProducto(indice) {
+        const prod = productosCargados[indice];
+        const modal = document.getElementById("productoModal");
+        const body = document.getElementById("productoModalBody");
+        if (!prod || !modal || !body) return;
+
+        const nombreSeguro = escaparHTML(prod.nombre);
+        const catSegura = escaparHTML(prod.categoria);
+        const descSegura = escaparHTML(prod.descripcion);
+        const precioHtml = prod.precio ? `<div class="producto-precio" style="margin-bottom:8px;">${escaparHTML(prod.precio)}</div>` : "";
+        const imgHtml = prod.imagen
+            ? `<div class="detalle-img-box"><img src="${escaparHTML(prod.imagen)}" alt="${nombreSeguro}"></div>`
+            : `<div class="producto-sin-foto" style="padding:24px;"><i class="fa-solid fa-image fa-2x"></i><span>Foto no disponible</span></div>`;
+
+        body.innerHTML = `
+            ${imgHtml}
+            <div style="margin-bottom:8px;"><span class="producto-categoria">${catSegura}</span></div>
+            <h3 style="margin:0 0 8px 0; font-size:1.15rem; color:white;">${nombreSeguro}</h3>
+            ${precioHtml}
+            <p style="margin:0 0 16px 0; font-size:0.92rem; color:var(--texto-mutado); line-height:1.48;">${descSegura}</p>
+            <button type="button" class="btn-consultar-prod" style="width:100%; padding:12px;" onclick="consultarProductoPorIndice(${indice})">
+                <i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp
+            </button>
+        `;
+        modal.style.display = "flex";
+    }
+
+    function cerrarDetalleProducto(event) {
+        const modal = document.getElementById("productoModal");
+        if (!modal) return;
+        if (!event || event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+
 </script>
 
 </body>
