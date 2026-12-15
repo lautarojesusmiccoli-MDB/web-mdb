@@ -8,51 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js">
-    function aplicarTagRapido(termino) {
-        const inp = document.getElementById("filtroProductoTexto");
-        const norm = normalizarClave(termino);
-        if (inp) {
-            if (normalizarClave(inp.value) === norm) {
-                inp.value = "";
-                actualizarFiltroTexto("");
-            } else {
-                inp.value = termino;
-                actualizarFiltroTexto(termino);
-            }
-        }
-        actualizarEstadoQuickTags();
-    }
-
-    function actualizarEstadoQuickTags() {
-        const botones = document.querySelectorAll("#quickTagsList .quick-tag-btn");
-        botones.forEach(btn => {
-            const tagNorm = normalizarClave(btn.textContent.replace("Frenos ", ""));
-            btn.classList.toggle("activo", textoFiltroProducto !== "" && textoFiltroProducto === tagNorm);
-        });
-    }
-
-    function restablecerFiltrosCatalogo() {
-        categoriaSeleccionada = "Todos";
-        textoFiltroProducto = "";
-        const inp = document.getElementById("filtroProductoTexto");
-        if (inp) inp.value = "";
-        actualizarEstadoQuickTags();
-        renderizarFiltrosCategoria();
-        renderizarProductos();
-    }
-
-    document.addEventListener("keydown", function(e) {
-        if (e.key === "Escape") {
-            cerrarDetalleProducto();
-            const wspModal = document.getElementById("wspModal");
-            if (wspModal && wspModal.style.display === "flex") {
-                toggleWspModal();
-            }
-        }
-    });
-
-</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -1641,6 +1597,50 @@
             modal.style.display = "none";
         }
     }
+
+
+    function aplicarTagRapido(termino) {
+        const inp = document.getElementById("filtroProductoTexto");
+        const norm = normalizarClave(termino);
+        if (inp) {
+            if (normalizarClave(inp.value) === norm) {
+                inp.value = "";
+                actualizarFiltroTexto("");
+            } else {
+                inp.value = termino;
+                actualizarFiltroTexto(termino);
+            }
+        }
+        actualizarEstadoQuickTags();
+    }
+
+    function actualizarEstadoQuickTags() {
+        const botones = document.querySelectorAll("#quickTagsList .quick-tag-btn");
+        botones.forEach(btn => {
+            const tagNorm = normalizarClave(btn.textContent.replace("Frenos ", ""));
+            btn.classList.toggle("activo", textoFiltroProducto !== "" && textoFiltroProducto === tagNorm);
+        });
+    }
+
+    function restablecerFiltrosCatalogo() {
+        categoriaSeleccionada = "Todos";
+        textoFiltroProducto = "";
+        const inp = document.getElementById("filtroProductoTexto");
+        if (inp) inp.value = "";
+        actualizarEstadoQuickTags();
+        renderizarFiltrosCategoria();
+        renderizarProductos();
+    }
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            cerrarDetalleProducto();
+            const wspModal = document.getElementById("wspModal");
+            if (wspModal && wspModal.style.display === "flex") {
+                toggleWspModal();
+            }
+        }
+    });
 
 </script>
 
