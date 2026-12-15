@@ -4,17 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:,">
-    <title>Lubricentro MDB - Historial Digital</title>
+    <title>Lubricentro MDB — Historial Digital y Catálogo</title>
     <!-- 📦 Librerías esenciales (PapaParse + Iconos FontAwesome) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* 🎨 VARIABLES DE COLOR (Estilo Fibra de Carbono y Neón) */
         :root {
-            --azul-marca: #2563eb;
-            --verde-exito: #10b981;
-            --gris-tarjeta: #1e293b;
-            --gris-borde: #334155;
+            --azul-marca: #1d4ed8;
+            --azul-brillante: #3b82f6;
+            --acento-oro: #f59e0b;
+            --acento-rojo: #dc2626;
+            --acero-borde: #475569;
+            --gris-tarjeta: #111827;
+            --gris-borde: #1f2937;
             --texto-claro: #f8fafc;
             --texto-mutado: #94a3b8;
         }
@@ -54,7 +57,7 @@
             background: linear-gradient(180deg, #0f172a 0%, rgba(15, 23, 42, 0) 100%);
             padding: 35px 20px 20px 20px;
             text-align: center;
-            border-bottom: 3px solid var(--verde-exito);
+            border-bottom: 3px solid var(--azul-brillante); box-shadow: 0 4px 18px rgba(29, 78, 216, 0.25);
         }
 
         .logo-container img {
@@ -841,6 +844,7 @@
     let textoFiltroProducto = "";
     let catalogoYaConsultado = false;
 
+    // Ocultar logo si no carga, sin usar comillas anidadas en HTML
     const logoImgEl = document.getElementById("logoImg");
     if (logoImgEl) {
         logoImgEl.addEventListener("error", function() {
