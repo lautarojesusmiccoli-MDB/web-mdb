@@ -5,33 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:,">
     <title>Lubricentro MDB — Historial Digital y Catálogo</title>
-    <!-- 📦 Librerías esenciales (PapaParse + Iconos FontAwesome) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* 🎨 VARIABLES DE COLOR (Estilo Fibra de Carbono y Neón) */
         :root {
-            --azul-marca: #1d4ed8;
+            --azul-mdb: #1d4ed8;
             --azul-brillante: #3b82f6;
-            --acento-oro: #f59e0b;
-            --acento-rojo: #dc2626;
-            --acero-borde: #475569;
+            --azul-oscuro: #172554;
+            --oro-gota: #f59e0b;
+            --oro-claro: #fbbf24;
+            --rojo-mdb: #dc2626;
+            --rojo-oscuro: #991b1b;
+            --fondo-panel: #0b1120;
             --gris-tarjeta: #111827;
-            --gris-borde: #1f2937;
+            --gris-elevado: #1e293b;
+            --gris-borde: #263349;
+            --acero-borde: #475569;
             --texto-claro: #f8fafc;
             --texto-mutado: #94a3b8;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            /* 🏁 PATRÓN CSS DE FIBRA DE CARBONO PREMIUM */
-            background-color: #151515;
-            background-image:
-                linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111),
-                linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111);
-            background-size: 10px 10px;
-            background-position: 0 0, 5px 5px;
+        * {
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #090d16;
+            background-image:
+                radial-gradient(circle at top center, rgba(29, 78, 216, 0.16), transparent 55%),
+                linear-gradient(45deg, #0d121d 25%, transparent 25%, transparent 75%, #0d121d 75%, #0d121d),
+                linear-gradient(45deg, #0d121d 25%, transparent 25%, transparent 75%, #0d121d 75%, #0d121d);
+            background-size: 100% 100%, 12px 12px, 12px 12px;
+            background-position: 0 0, 0 0, 6px 6px;
             margin: 0;
             padding: 0;
             color: var(--texto-claro);
@@ -41,59 +50,79 @@
 
         .wrapper {
             width: 100%;
-            max-width: 480px;
+            max-width: 520px;
             min-height: 100vh;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            background: rgba(11, 17, 32, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
             display: flex;
             flex-direction: column;
-            border-left: 1px solid #222;
-            border-right: 1px solid #222;
+            border-left: 1px solid rgba(71, 85, 105, 0.35);
+            border-right: 1px solid rgba(71, 85, 105, 0.35);
         }
 
-        /* 🖼️ ENCABEZADO DESTACADO */
+        /* ENCABEZADO */
         .hero-header {
-            background: linear-gradient(180deg, #0f172a 0%, rgba(15, 23, 42, 0) 100%);
-            padding: 35px 20px 20px 20px;
+            background: linear-gradient(180deg, rgba(23, 37, 84, 0.65) 0%, rgba(11, 17, 32, 0.2) 100%);
+            padding: 28px 20px 20px 20px;
             text-align: center;
-            border-bottom: 3px solid var(--azul-brillante); box-shadow: 0 4px 18px rgba(29, 78, 216, 0.25);
+            border-bottom: 2px solid var(--azul-brillante);
+            box-shadow: 0 6px 24px rgba(29, 78, 216, 0.2);
+        }
+
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            border-radius: 16px;
+            background: #000000;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+            margin-bottom: 12px;
         }
 
         .logo-container img {
             max-width: 220px;
             width: 100%;
             height: auto;
-            filter: drop-shadow(0px 6px 16px rgba(0,0,0,0.6));
-            margin-bottom: 15px;
-            transition: transform 0.3s ease;
+            display: block;
+            border-radius: 10px;
+            transition: transform 0.25s ease;
         }
 
         .logo-container img:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
         }
 
         .hero-header h2 {
-            margin: 5px 0 0 0;
-            font-size: 1.6rem;
+            margin: 4px 0 0 0;
+            font-size: 1.55rem;
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             color: var(--texto-claro);
             text-transform: uppercase;
         }
 
         .hero-header .subtitle {
-            color: var(--texto-mutado);
-            font-size: 0.9rem;
+            color: var(--oro-claro);
+            font-size: 0.82rem;
             margin-top: 6px;
-            font-weight: 500;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            padding: 5px 12px;
+            border-radius: 999px;
         }
 
-        /* 🔎 ZONA DE BÚSQUEDA */
+        /* CUERPO PRINCIPAL */
         .content-body {
-            padding: 24px;
+            padding: 22px 20px 32px 20px;
             flex-grow: 1;
         }
 
@@ -101,13 +130,18 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
+            background: var(--gris-tarjeta);
+            border: 1px solid var(--gris-borde);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
         }
 
         .search-box label {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--texto-claro);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -128,54 +162,57 @@
 
         input[type="text"], input[type="number"], input[type="search"], select {
             width: 100%;
-            padding: 15px 14px 15px 42px;
-            border: 2px solid var(--gris-borde);
+            padding: 14px 14px 14px 42px;
+            border: 1.5px solid var(--gris-borde);
             border-radius: 12px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            box-sizing: border-box;
-            background-color: #0f172a;
-            color: white;
+            font-family: inherit;
+            background-color: #080d18;
+            color: var(--texto-claro);
             transition: all 0.2s ease;
         }
 
         input[type="text"]#patente {
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         input[type="search"]#filtroProductoTexto {
-            padding: 11px 12px 11px 38px;
-            font-size: 0.95rem;
+            padding: 11px 14px 11px 38px;
+            font-size: 0.92rem;
             font-weight: 600;
-            border-radius: 10px;
+            border-radius: 11px;
         }
 
         input[type="text"]:focus, input[type="number"]:focus, input[type="search"]:focus, select:focus {
             outline: none;
-            border-color: var(--azul-marca);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+            border-color: var(--azul-brillante);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
         }
 
         button {
-            background-color: var(--verde-exito);
+            background: linear-gradient(135deg, var(--azul-mdb), var(--azul-brillante));
             color: white;
-            border: none;
-            padding: 15px;
+            border: 1px solid rgba(147, 197, 253, 0.3);
+            padding: 14px 16px;
             border-radius: 12px;
-            font-size: 1rem;
+            font-size: 0.94rem;
             font-weight: 700;
+            font-family: inherit;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
         }
 
         button:hover:not(:disabled) {
-            background-color: #059669;
+            filter: brightness(1.08);
             transform: translateY(-1px);
         }
 
@@ -185,28 +222,35 @@
             transform: none;
         }
 
-        /* 🛒 BOTÓN SECUNDARIO DE PRODUCTOS */
+        /* BOTÓN SECUNDARIO DE PRODUCTOS (ACENTO ÁMBAR / ORO MDB) */
         .btn-productos {
-            background-color: var(--gris-tarjeta);
-            border: 2px solid var(--azul-marca);
-            color: #eff6ff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1.5px solid var(--oro-gota);
+            color: var(--oro-claro);
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.16);
         }
 
         .btn-productos:hover:not(:disabled) {
-            background-color: #1d4ed8;
-            border-color: #3b82f6;
+            background: linear-gradient(135deg, #b45309, var(--oro-gota));
+            color: #090d16;
+            border-color: var(--oro-claro);
         }
 
         .btn-productos.activo {
-            background-color: var(--azul-marca);
+            background: linear-gradient(135deg, #d97706, var(--oro-gota));
+            color: #090d16;
+            border-color: var(--oro-claro);
         }
 
-        /* 📦 CATÁLOGO DE PRODUCTOS */
+        /* CATÁLOGO DE PRODUCTOS */
         #seccionProductos {
             display: none;
-            margin-top: 10px;
-            margin-bottom: 28px;
+            margin-top: 8px;
+            margin-bottom: 24px;
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid var(--gris-borde);
+            border-radius: 16px;
+            padding: 16px;
             animation: fadeIn 0.25s ease;
         }
 
@@ -214,13 +258,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             gap: 8px;
         }
 
         .catalogo-header h3 {
             margin: 0;
-            font-size: 1.15rem;
+            font-size: 1.08rem;
+            font-weight: 800;
             color: white;
             display: flex;
             align-items: center;
@@ -233,18 +278,21 @@
         }
 
         .btn-mini-catalogo {
-            background: #0f172a;
+            background: #080d18;
             border: 1px solid var(--gris-borde);
             color: var(--texto-mutado);
             padding: 7px 10px;
-            border-radius: 8px;
-            font-size: 0.8rem;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            text-transform: none;
+            letter-spacing: 0;
             box-shadow: none;
         }
 
         .btn-mini-catalogo:hover:not(:disabled) {
             color: white;
-            background: #1e293b;
+            border-color: var(--azul-brillante);
+            background: #172554;
             transform: none;
         }
 
@@ -264,55 +312,69 @@
         .filtros-categoria {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
             margin-bottom: 16px;
         }
 
         .filtro-chip {
-            background: #0f172a;
+            background: #080d18;
             border: 1px solid var(--gris-borde);
             color: var(--texto-mutado);
-            padding: 7px 12px;
+            padding: 6px 12px;
             border-radius: 999px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             text-transform: none;
+            letter-spacing: 0;
             box-shadow: none;
         }
 
         .filtro-chip:hover:not(:disabled) {
             color: white;
-            border-color: var(--azul-marca);
-            background: #172554;
+            border-color: var(--azul-brillante);
+            background: var(--azul-oscuro);
             transform: none;
         }
 
         .filtro-chip.activo {
-            background: var(--azul-marca);
-            border-color: var(--azul-marca);
+            background: linear-gradient(135deg, var(--azul-mdb), var(--azul-brillante));
+            border-color: var(--azul-brillante);
             color: white;
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
         }
 
         .grid-productos {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 14px;
+            gap: 12px;
+        }
+
+        @media (min-width: 440px) {
+            .grid-productos {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         .producto-card {
-            background: var(--gris-tarjeta);
+            background: #0b1220;
             border: 1px solid var(--gris-borde);
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
             display: flex;
             flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .producto-card:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            transform: translateY(-2px);
         }
 
         .producto-img-wrap {
             width: 100%;
-            height: 190px;
-            background: #0b1220;
+            height: 150px;
+            background: #060911;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -320,7 +382,6 @@
             position: relative;
             border-bottom: 1px solid var(--gris-borde);
             padding: 10px;
-            box-sizing: border-box;
         }
 
         .producto-img-wrap img {
@@ -334,7 +395,7 @@
 
         .producto-sin-foto {
             color: var(--texto-mutado);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -342,99 +403,108 @@
         }
 
         .producto-body {
-            padding: 15px;
+            padding: 12px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
+            flex-grow: 1;
         }
 
         .producto-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            flex-wrap: wrap;
         }
 
         .producto-categoria {
-            font-size: 0.75rem;
-            font-weight: 700;
+            font-size: 0.68rem;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: #34d399;
+            letter-spacing: 0.5px;
+            color: var(--oro-claro);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            padding: 2px 8px;
+            border-radius: 999px;
         }
 
         .producto-precio {
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-weight: 800;
             color: #93c5fd;
         }
 
         .producto-titulo {
-            margin: 0;
-            font-size: 1.05rem;
+            margin: 2px 0 0 0;
+            font-size: 0.94rem;
             font-weight: 700;
             color: white;
+            line-height: 1.25;
         }
 
         .producto-desc {
             margin: 0;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             color: var(--texto-mutado);
-            line-height: 1.4;
+            line-height: 1.38;
+            flex-grow: 1;
         }
 
         .btn-consultar-prod {
-            margin-top: 6px;
-            padding: 10px 12px;
-            font-size: 0.85rem;
+            margin-top: 8px;
+            padding: 9px 10px;
+            font-size: 0.76rem;
             border-radius: 10px;
-            background-color: #16a34a;
+            background: linear-gradient(135deg, #15803d, #16a34a);
+            border: 1px solid rgba(74, 222, 128, 0.25);
             box-shadow: none;
         }
 
         .btn-consultar-prod:hover:not(:disabled) {
-            background-color: #15803d;
+            filter: brightness(1.08);
         }
 
-        /* 📈 ESTADO DE RESULTADOS */
+        /* ESTADO DE RESULTADOS */
         .resultado-status {
-            padding: 14px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
+            padding: 13px 14px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
             font-weight: 600;
             display: none;
             align-items: center;
             gap: 10px;
         }
-        .status-info { background-color: rgba(37, 99, 235, 0.15); color: #93c5fd; border: 1px solid rgba(37, 99, 235, 0.35); display: flex; }
-        .status-success { background-color: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); display: flex; }
-        .status-error { background-color: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); display: flex; }
+        .status-info { background-color: rgba(37, 99, 235, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.38); display: flex; }
+        .status-success { background-color: rgba(245, 158, 11, 0.14); color: var(--oro-claro); border: 1px solid rgba(245, 158, 11, 0.35); display: flex; }
+        .status-error { background-color: rgba(220, 38, 38, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); display: flex; }
 
-        /* 🚗 TARJETAS DE SERVICIOS OSCURAS */
+        /* TARJETAS DE SERVICIOS */
         .tarjeta {
             background: var(--gris-tarjeta);
             border: 1px solid var(--gris-borde);
-            border-left: 6px solid var(--azul-marca);
-            padding: 20px;
+            border-left: 5px solid var(--azul-brillante);
+            padding: 18px;
             border-radius: 14px;
-            margin-bottom: 22px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            margin-bottom: 18px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
         }
 
         .tarjeta-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
             border-bottom: 1px dashed var(--gris-borde);
         }
 
         .tarjeta-header h3 {
             margin: 0;
             color: white;
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -444,51 +514,51 @@
         .tarjeta-item {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
-            margin: 12px 0;
-            font-size: 0.98rem;
+            gap: 11px;
+            margin: 10px 0;
+            font-size: 0.93rem;
             color: #e2e8f0;
         }
 
         .tarjeta-item i {
-            color: var(--azul-marca);
+            color: var(--oro-gota);
             width: 16px;
             margin-top: 3px;
             text-align: center;
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
 
         .tarjeta-item b {
             color: white;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .tarjeta-notas {
-            background-color: #0f172a;
+            background-color: #080d18;
             border-radius: 10px;
-            padding: 14px;
-            margin-top: 18px;
+            padding: 12px;
+            margin-top: 14px;
             border: 1px solid var(--gris-borde);
         }
 
         .tarjeta-notas p {
             margin: 0;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             color: var(--texto-mutado);
         }
 
         .tarjeta-notas p strong {
-            color: #f1f5f9;
+            color: var(--oro-claro);
         }
 
-        /* 🗺️ ESTILOS PARA EL MAPA */
+        /* MAPA Y PIE */
         .mapa-contenedor {
             background: var(--gris-tarjeta);
             border: 1px solid var(--gris-borde);
             padding: 15px;
-            border-radius: 14px;
-            margin-top: 30px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            margin-top: 24px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
         }
 
         .mapa-header {
@@ -501,7 +571,8 @@
 
         .mapa-contenedor h4 {
             margin: 0;
-            font-size: 1rem;
+            font-size: 0.96rem;
+            font-weight: 700;
             color: white;
             display: flex;
             align-items: center;
@@ -509,7 +580,7 @@
         }
 
         .mapa-link {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: #93c5fd;
             text-decoration: none;
@@ -519,7 +590,7 @@
         }
 
         .mapa-link:hover {
-            color: #eff6ff;
+            color: white;
             text-decoration: underline;
         }
 
@@ -528,7 +599,7 @@
             padding-bottom: 56.25%;
             position: relative;
             height: 0;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid var(--gris-borde);
         }
 
@@ -541,57 +612,57 @@
             border: 0;
         }
 
-        /* 💬 BOTÓN FLOTANTE DE WHATSAPP */
+        /* BOTÓN FLOTANTE DE WHATSAPP */
         .btn-whatsapp {
             position: fixed;
-            width: 60px;
-            height: 60px;
+            width: 58px;
+            height: 58px;
             bottom: 20px;
             right: 20px;
             background-color: #25d366;
             color: white;
-            border-radius: 50px;
+            border-radius: 50%;
             text-align: center;
-            font-size: 30px;
-            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+            font-size: 28px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
             z-index: 100;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             animation: pulse-green 2s infinite;
         }
 
         .btn-whatsapp:hover {
             background-color: #20ba5a;
-            transform: scale(1.1);
+            transform: scale(1.08);
         }
 
-        /* 📝 PANEL DESPLEGABLE DEL FORMULARIO DE WHATSAPP */
+        /* VENTANA EMERGENTE WHATSAPP */
         .wsp-modal {
             position: fixed;
-            bottom: 90px;
+            bottom: 88px;
             right: 20px;
             width: calc(100vw - 40px);
             max-width: 340px;
-            background: #1e293b;
-            border: 2px solid var(--gris-borde);
+            background: var(--gris-tarjeta);
+            border: 1.5px solid var(--acero-borde);
             border-radius: 16px;
-            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
             z-index: 101;
             display: none;
             flex-direction: column;
             overflow: hidden;
-            animation: fadeIn 0.3s ease;
+            animation: fadeIn 0.25s ease;
         }
 
         .wsp-modal-header {
-            background: #0f172a;
-            padding: 15px;
+            background: #080d18;
+            padding: 14px 15px;
             color: white;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.96rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -614,21 +685,27 @@
         }
 
         .wsp-opcion-btn {
-            background: #0f172a;
+            background: #080d18;
             border: 1px solid var(--gris-borde);
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             color: white;
-            font-weight: 600;
+            font-weight: 700;
             text-align: left;
+            text-transform: none;
+            letter-spacing: 0;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             box-shadow: none;
         }
-        .wsp-opcion-btn:hover { background: #233149; }
+        .wsp-opcion-btn:hover {
+            background: var(--azul-oscuro);
+            border-color: var(--azul-brillante);
+            transform: none;
+        }
 
         .wsp-form-group {
             display: flex;
@@ -636,29 +713,29 @@
             gap: 5px;
         }
         .wsp-form-group label {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--texto-mutado);
-            font-weight: 600;
+            font-weight: 700;
         }
         .wsp-form-group input, .wsp-form-group select {
             padding: 10px 10px 10px 38px;
-            font-size: 0.95rem;
-            border-radius: 8px;
+            font-size: 0.92rem;
+            border-radius: 9px;
         }
 
         .wsp-form-container {
             display: none;
             flex-direction: column;
-            gap: 12px;
+            gap: 11px;
         }
 
         @keyframes pulse-green {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+            0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65); }
+            70% { transform: scale(1); box-shadow: 0 0 0 11px rgba(37, 211, 102, 0); }
+            100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
@@ -666,21 +743,19 @@
 <body>
 
 <div class="wrapper">
-    <!-- Encabezado Estilo Fibra de Carbono MDB -->
     <div class="hero-header">
         <div class="logo-container">
             <img id="logoImg" src="logo.png" alt="Lubricentro MDB">
         </div>
         <h2>Lubricentro MDB</h2>
-        <div class="subtitle"><i class="fa-solid fa-screwdriver-wrench"></i> Historial Digital</div>
+        <div class="subtitle"><i class="fa-solid fa-screwdriver-wrench"></i> Historial Digital &amp; Catálogo</div>
     </div>
 
     <div class="content-body">
-        <!-- Buscador -->
         <div class="search-box">
-            <label for="patente">🔎 Ingresá tu Patente (Dominio):</label>
+            <label for="patente"><i class="fa-solid fa-magnifying-glass" style="color: var(--azul-brillante);"></i> Ingresá tu Patente (Dominio):</label>
             <div class="input-container">
-                <i class="fa-solid fa-magnifying-glass"></i>
+                <i class="fa-solid fa-car"></i>
                 <input type="text" id="patente" placeholder="Ej: AA123BB o MNO456" autocomplete="off">
             </div>
             <button id="btnBuscar" onclick="buscarPatente()"><i class="fa-solid fa-car-side"></i> Buscar Historial</button>
@@ -689,10 +764,9 @@
             </button>
         </div>
 
-        <!-- 📦 CATÁLOGO DE PRODUCTOS -->
         <section id="seccionProductos" aria-label="Catálogo de productos">
             <div class="catalogo-header">
-                <h3><i class="fa-solid fa-store" style="color: var(--azul-marca);"></i> Productos Disponibles</h3>
+                <h3><i class="fa-solid fa-store" style="color: var(--oro-gota);"></i> Productos Disponibles</h3>
                 <div class="catalogo-acciones">
                     <button type="button" id="btnRecargarCatalogo" class="btn-mini-catalogo" onclick="cargarCatalogoDesdeCSV(true)" title="Actualizar catálogo">
                         <i class="fa-solid fa-rotate-right"></i>
@@ -713,16 +787,12 @@
             <div id="gridProductos" class="grid-productos"></div>
         </section>
 
-        <!-- Mensajes de estado -->
         <div id="status" class="resultado-status"></div>
-
-        <!-- Contenedor donde aparecerán las tarjetas -->
         <div id="resultados"></div>
 
-        <!-- SECCIÓN DE UBICACIÓN -->
         <div class="mapa-contenedor">
             <div class="mapa-header">
-                <h4><i class="fa-solid fa-location-dot" style="color: #ef4444;"></i> Dónde Estamos</h4>
+                <h4><i class="fa-solid fa-location-dot" style="color: var(--rojo-mdb);"></i> Dónde Estamos — 9 de Julio 297, Barrancas</h4>
                 <a class="mapa-link" href="https://www.google.com/maps/search/?api=1&query=9+de+Julio+297,+Barrancas,+Santa+Fe" target="_blank" rel="noopener noreferrer">
                     Abrir en Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -734,32 +804,28 @@
     </div>
 </div>
 
-<!-- 💬 BOTÓN FLOTANTE DE WHATSAPP -->
 <div class="btn-whatsapp" onclick="toggleWspModal()" aria-label="Abrir contacto por WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
 </div>
 
-<!-- 📝 VENTANA EMERGENTE INTELIGENTE -->
 <div id="wspModal" class="wsp-modal">
     <div class="wsp-modal-header">
         <span><i class="fa-brands fa-whatsapp" style="color: #25d366; margin-right: 5px;"></i> Contacto MDB</span>
         <i class="fa-solid fa-xmark" onclick="toggleWspModal()"></i>
     </div>
     <div class="wsp-modal-body">
-        <!-- Pantalla inicial: Selección de tipo de consulta -->
         <div id="wspOpciones">
             <p style="margin: 0 0 10px 0; font-size: 0.9rem; color: var(--texto-claro);">¿En qué podemos ayudarte?</p>
             <button class="wsp-opcion-btn" onclick="enviarConsultaGeneral()" style="margin-bottom: 10px; width:100%;">
-                <i class="fa-solid fa-comments" style="color: var(--azul-marca);"></i> Consulta General
+                <i class="fa-solid fa-comments" style="color: var(--azul-brillante);"></i> Consulta General
             </button>
-            <button class="wsp-opcion-btn" onclick="mostrarFormularioTurno()" style="width:100%; background: rgba(16, 185, 129, 0.1); border-color: var(--verde-exito);">
-                <i class="fa-solid fa-calendar-check" style="color: var(--verde-exito);"></i> Agendar Turno para Service
+            <button class="wsp-opcion-btn" onclick="mostrarFormularioTurno()" style="width:100%; background: rgba(245, 158, 11, 0.12); border-color: var(--oro-gota);">
+                <i class="fa-solid fa-calendar-check" style="color: var(--oro-claro);"></i> Agendar Turno para Service
             </button>
         </div>
 
-        <!-- Pantalla secundaria: Formulario de datos para el turno -->
         <div id="wspFormContainer" class="wsp-form-container">
-            <span onclick="volverAOpciones()" style="color: var(--azul-marca); font-size: 0.85rem; cursor: pointer; font-weight: 600;"><i class="fa-solid fa-arrow-left"></i> Volver atrás</span>
+            <span onclick="volverAOpciones()" style="color: var(--azul-brillante); font-size: 0.85rem; cursor: pointer; font-weight: 700;"><i class="fa-solid fa-arrow-left"></i> Volver atrás</span>
 
             <div class="wsp-form-group">
                 <label for="wspMarca">Marca:</label>
