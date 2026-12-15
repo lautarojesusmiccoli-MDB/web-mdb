@@ -8,7 +8,51 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js">
+    function aplicarTagRapido(termino) {
+        const inp = document.getElementById("filtroProductoTexto");
+        const norm = normalizarClave(termino);
+        if (inp) {
+            if (normalizarClave(inp.value) === norm) {
+                inp.value = "";
+                actualizarFiltroTexto("");
+            } else {
+                inp.value = termino;
+                actualizarFiltroTexto(termino);
+            }
+        }
+        actualizarEstadoQuickTags();
+    }
+
+    function actualizarEstadoQuickTags() {
+        const botones = document.querySelectorAll("#quickTagsList .quick-tag-btn");
+        botones.forEach(btn => {
+            const tagNorm = normalizarClave(btn.textContent.replace("Frenos ", ""));
+            btn.classList.toggle("activo", textoFiltroProducto !== "" && textoFiltroProducto === tagNorm);
+        });
+    }
+
+    function restablecerFiltrosCatalogo() {
+        categoriaSeleccionada = "Todos";
+        textoFiltroProducto = "";
+        const inp = document.getElementById("filtroProductoTexto");
+        if (inp) inp.value = "";
+        actualizarEstadoQuickTags();
+        renderizarFiltrosCategoria();
+        renderizarProductos();
+    }
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            cerrarDetalleProducto();
+            const wspModal = document.getElementById("wspModal");
+            if (wspModal && wspModal.style.display === "flex") {
+                toggleWspModal();
+            }
+        }
+    });
+
+</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -150,7 +194,7 @@
 
         /* CUERPO PRINCIPAL */
         .content-body {
-            padding: 20px 18px 34px 18px;
+            padding: 20px 18px 88px 18px;
             flex-grow: 1;
         }
 
@@ -291,6 +335,71 @@
             background: linear-gradient(135deg, #d97706, var(--oro-gota));
             color: #090d16;
             border-color: var(--oro-claro);
+        }
+
+
+        .quick-tags-wrap {
+            margin-bottom: 12px;
+        }
+        .quick-tags-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--texto-mutado);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .quick-tags-list {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            gap: 6px;
+            padding-bottom: 4px;
+        }
+        @media (min-width: 720px) {
+            .quick-tags-list {
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
+        }
+        .quick-tag-btn {
+            flex: 0 0 auto;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(71, 85, 105, 0.55);
+            color: #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: 0.2px;
+            box-shadow: none;
+        }
+        .quick-tag-btn:hover:not(:disabled) {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: var(--oro-gota);
+            color: var(--oro-claro);
+            transform: none;
+        }
+        .quick-tag-btn.activo {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: var(--oro-claro);
+            color: var(--oro-claro);
+        }
+        .tarjeta-badge-reciente {
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: var(--oro-claro);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
         /* CATÁLOGO DE PRODUCTOS */
@@ -911,6 +1020,20 @@
                     </button>
                 </div>
             </div>
+                        <div class="quick-tags-wrap">
+                <div class="quick-tags-label"><i class="fa-solid fa-bolt" style="color: var(--oro-gota);"></i> Filtrado rápido: marcas y viscosidades</div>
+                <div id="quickTagsList" class="quick-tags-list">
+                    <button type="button" class="quick-tag-btn" onclick="aplicarTagRapido('Castrol')">Castrol</button>
+                    <button type="button" class="quick-tag-btn" onclick="aplicarTagRapido('Mobil')">Mobil</button>
+                    <button type="button" class="quick-tag-btn" onclick="aplicarTagRapido('Wega')">Wega</button>
+                    <button type="button" class="quick-tag-btn" onclick="aplicarTagRapido('Bosch')">Bosch</button>
+                    <button type="button" class="quick-tag-btn" onclick="aplicarTagRapido('5W-30')">5W-30</button>
+                    <button type="button" class="quick-tag-btn" onclick="aplicarTagRapido('5W-40')">5W-40</button>
+                    <button type="button" class="quick-tag-btn" onclick="aplicarTagRapido('10W-40')">10W-40</button>
+                    <button type="button" class="quick-tag-btn" onclick="aplicarTagRapido('2T')">2T</button>
+                    <button type="button" class="quick-tag-btn" onclick="aplicarTagRapido('DOT3')">Frenos DOT3</button>
+                </div>
+            </div>
             <div id="filtrosCategoria" class="filtros-categoria"></div>
             <div id="gridProductos" class="grid-productos"></div>
         </section>
@@ -1186,6 +1309,7 @@
 
     function actualizarFiltroTexto(valor) {
         textoFiltroProducto = normalizarClave(valor);
+        actualizarEstadoQuickTags();
         renderizarProductos();
     }
 
@@ -1219,7 +1343,12 @@
         });
 
         if (filtrados.length === 0) {
-            grid.innerHTML = `<div class="tarjeta"><p style="margin:0; color:var(--texto-mutado);">No hay productos que coincidan con la búsqueda.</p></div>`;
+            grid.innerHTML = `<div class="tarjeta" style="grid-column: 1 / -1; text-align:center;">
+                <p style="margin:0 0 12px 0; color:var(--texto-mutado);">No hay productos que coincidan con la búsqueda.</p>
+                <button type="button" class="btn-mini-catalogo" style="margin:0 auto; padding:9px 14px; color:white; border-color:var(--azul-brillante);" onclick="restablecerFiltrosCatalogo()">
+                    <i class="fa-solid fa-rotate-left"></i> Mostrar todos los productos
+                </button>
+            </div>`;
             return;
         }
 
@@ -1416,6 +1545,7 @@
                         <div class="tarjeta">
                             <div class="tarjeta-header">
                                 <h3><i class="fa-solid fa-calendar-days"></i> Fecha: ${escaparHTML(fechaRaw)}</h3>
+                                ${index === 0 ? '<span class="tarjeta-badge-reciente">Último service</span>' : ''}
                             </div>
                             <div class="tarjeta-item">
                                 <i class="fa-solid fa-car"></i>
